@@ -43,6 +43,37 @@ function LinkedInIcon({ size = 15 }: { size?: number }) {
   );
 }
 
+const skillCategories = [
+  {
+    name: 'Frameworks & Libraries',
+    skills: [
+      'ASP.NET MVC',
+      'ASP.NET Web API',
+      'Entity Framework Core',
+      'ReactJS',
+      'NestJS',
+      'jQuery',
+      'Bootstrap'
+    ]
+  },
+  {
+    name: 'Databases & SQL',
+    skills: ['SQL', 'PostgreSQL (PSQL)', 'Microsoft SQL Server (MSSQL)']
+  },
+  {
+    name: 'Languages',
+    skills: ['Python', 'JavaScript', 'C#', 'SQL', 'HTML5', 'CSS3']
+  },
+  {
+    name: 'Tools & Platforms',
+    skills: ['Git', 'GitHub', 'Docker', 'Microsoft Azure', 'Postman']
+  },
+  {
+    name: 'Concepts',
+    skills: ['Object-Oriented Programming (OOP)', 'SOLID Principles', 'RESTful APIs']
+  }
+];
+
 interface EditorFileContentProps {
   activeFile: FileId | null;
   openFile: (fileId: FileId) => void;
@@ -183,7 +214,7 @@ export function EditorFileContent({
                           <Cpu size={16} color="#38bdf8" />
                           <span>CORE_ENGINEERING_STACK.svg — End-to-End Delivery Flow</span>
                         </div>
-                        <span
+                        {/* <span
                           style={{
                             fontFamily: 'var(--font-mono)',
                             fontSize: '11px',
@@ -191,7 +222,7 @@ export function EditorFileContent({
                           }}
                         >
                           99.9% Production Focus
-                        </span>
+                        </span> */}
                       </div>
 
                       <div className="arch-pipeline">
@@ -225,6 +256,24 @@ export function EditorFileContent({
                           <div className="arch-node-desc">
                             Meta WhatsApp Cloud API automation & Vercel CI/CD pipelines.
                           </div>
+                        </div>
+                      </div>
+
+                      <div className="skills-manifest">
+                        <div className="skills-manifest-title">ENGINEERING_SKILLS.json</div>
+                        <div className="skills-grid">
+                          {skillCategories.map((category) => (
+                            <div key={category.name} className="arch-node">
+                              <span className="arch-node-tag">{category.name}</span>
+                              <div className="skills-list">
+                                {category.skills.map((skill) => (
+                                  <span key={skill} className="skill-chip">
+                                    {skill}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -272,9 +321,9 @@ export function EditorFileContent({
                    ========================================================= */}
                 {activeFile === 'projects.tsx' && (
                   <div>
-                    <div className="code-comment">
+                    {/* <div className="code-comment">
                       // projects.tsx — Interactive Case Studies & System Architecture Diagrams
-                    </div>
+                    </div> */}
 
                     <div
                       style={{
@@ -286,7 +335,7 @@ export function EditorFileContent({
                         marginBottom: '18px'
                       }}
                     >
-                      <h2 style={{ fontSize: '22px', fontWeight: 700 }}>
+                      <h2 style={{ fontSize: '22px', fontWeight: 700,color: 'var(--text-primary)' }}>
                         Featured Engineering Projects
                       </h2>
 
@@ -461,13 +510,13 @@ export function EditorFileContent({
                    ========================================================= */}
                 {activeFile === 'experience.log' && (
                   <div>
-                    <div className="code-comment">
+                    {/* <div className="code-comment">
                       // git log --graph --stat --decorate — Career History & Performance Impact
-                    </div>
+                    </div> */}
 
                     <div className="exp-header-bar">
                       <div>
-                        <h2 style={{ fontSize: '21px', fontWeight: 700 }}>
+                        <h2 style={{ fontSize: '21px', fontWeight: 700,color: 'var(--text-primary)' }}>
                           Engineering Experience Log
                         </h2>
                         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '3px' }}>
@@ -503,12 +552,12 @@ export function EditorFileContent({
                             ))}
                           </ul>
 
-                          {showDiff && (
+                          {/* {showDiff && (
                             <div className="diff-box">
                               <div className="diff-removed">{item.diffBefore}</div>
                               <div className="diff-added">{item.diffAfter}</div>
                             </div>
-                          )}
+                          )} */}
                         </div>
                       ))}
                     </div>

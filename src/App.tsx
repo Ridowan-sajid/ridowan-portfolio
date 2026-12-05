@@ -110,31 +110,56 @@ const EXPERIENCE_DATA: ExperienceRecord[] = [
   {
     hash: 'a7f2e1c',
     branch: 'HEAD -> main',
-    role: 'Full-Stack Software Engineer',
-    company: 'Enterprise Software Solutions • Bangladesh',
-    period: '2024 – Present',
+    role: 'Software Engineer',
+    company: 'Impulse (BD) Ltd.',
+    period: ' 09/2025 – Present',
     bullets: [
-      'Architected backend services and relational schemas using C#, .NET Core, and PostgreSQL for core ERP and CRM workflows.',
-      'Built responsive enterprise grid modules with Syncfusion EJ2 and jQuery, streamlining bulk data entry and reporting.',
-      'Integrated Meta WhatsApp Cloud API webhooks and automated template notifications for real-time customer updates.',
-      'Developed and deployed custom-styled multi-page React web applications on Vercel with a focus on visual precision.'
+      'Develop and maintain dynamic web applications using .NET, PHP, and JavaScript.',
+      'Write and optimize PostgreSQL (PSQL) queries for complex data retrieval, reporting, and performance improvements.',
+      'Worked with Meta cloud APIs to implement WhatsApp messaging and webhook integrations.',
+      'Troubleshoot data and application issues, fix bugs, and enhance system functionality in collaboration with cross-functional teams.'
+      
     ],
     diffBefore: '- Legacy unindexed SQL reports taking 2.4s under concurrent load',
     diffAfter: '+ Indexed PostgreSQL queries & server pagination cutting latency to 320ms'
   },
   {
     hash: '4d9b3e1',
-    branch: 'tag: v2.0-release',
-    role: 'Software Developer (Backend & Web Systems)',
-    company: 'Technology & Systems Group • Bangladesh',
-    period: '2023 – 2024',
+    branch: 'tag: v3.0-release',
+    role: 'Junior Software Engineer',
+    company: 'Impulse (BD) Ltd.',
+    period: '01/2025 – 08/2025',
     bullets: [
-      'Designed RESTful APIs and third-party webhook integrations connecting internal business tools with external cloud services.',
-      'Refactored frontend form validation and asynchronous state handling to eliminate duplicate submissions.',
-      'Collaborated on database migrations, schema normalization, and automated backup verification scripts.'
+      'Wrote PostgreSQL queries for data retrieval and reporting while developing web applications using .NET, PHP, and JavaScript.',
+        ],
+    diffBefore: '',
+    diffAfter: ''
+  },
+  {
+    hash: '4d9b3e1',
+    branch: 'tag: v2.0-release',
+    role: 'Junior Software Engineer',
+    company: 'BizznTek Ltd.',
+    period: '02/2024 – 12/2024',
+    bullets: [
+      'Enhanced a data-driven web application using .NET Core MVC, Web API, jQuery, Azure, and MSSQL, increasing user engagement by 15% and reducing page load times by 20%.',
+      'Fixed critical bugs, improving application efficiency by 20%.',
+      'Worked across two production applications in a fast-paced environment.'
     ],
-    diffBefore: '- Manual customer follow-ups and fragmented spreadsheet tracking',
-    diffAfter: '+ Automated API-driven notifications reducing manual ops overhead by 45%'
+    diffBefore: '',
+    diffAfter: ''
+  },
+  {
+    hash: '4d9b3e1',
+    branch: 'tag: v1.0-release',
+    role: 'Intern Software Engineer',
+    company: 'BizznTek Ltd.',
+    period: '10/2023 – 01/2024',
+    bullets: [
+      'Developed and maintained applications using .NET MVC and .NET Core Web API'
+    ],
+    diffBefore: '',
+    diffAfter: ''
   }
 ];
 

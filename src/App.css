@@ -621,6 +621,40 @@
     line-height: 1.4;
   }
 
+  .skills-manifest {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .skills-manifest-title {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-chip {
+    padding: 3px 7px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
+
   /* Projects Section */
   .filter-bar {
     display: flex;
@@ -1246,6 +1280,9 @@
     .arch-pipeline {
       grid-template-columns: repeat(2, 1fr);
     }
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .contact-grid {
       grid-template-columns: 1fr;
     }
@@ -1255,6 +1292,9 @@
   }
 
   @media (max-width: 720px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
     .mobile-menu-btn {
       display: flex;
     }
