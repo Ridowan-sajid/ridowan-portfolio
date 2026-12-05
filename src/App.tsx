@@ -23,7 +23,6 @@ import {
 import { EditorFileContent } from './components/EditorFileContent';
 import type { CommandAction, ExplorerFile, TerminalEntry } from './components/IDEChrome';
 import type {
-  ContactForm,
   ExperienceRecord,
   FileId,
   ProjectCategory,
@@ -241,16 +240,6 @@ export default function App() {
   // Projects state
   const [projectFilter, setProjectFilter] = useState<ProjectCategory | 'All'>('All');
 
-  // Contact form state
-  const [contactForm, setContactForm] = useState<ContactForm>({
-    name: '',
-    email: '',
-    message: ''
-  });
-  const [contactSent, setContactSent] = useState(false);
-  const [contactSending, setContactSending] = useState(false);
-  const [contactError, setContactError] = useState('');
-
   // Terminal state
   const [termInput, setTermInput] = useState('');
   const [termHistory, setTermHistory] = useState<TerminalEntry[]>([
@@ -400,57 +389,6 @@ export default function App() {
       ? PROJECTS_DATA
       : PROJECTS_DATA.filter((p) => p.category === projectFilter);
 
-  const handleContactSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (contactSending) return;
-
-    setContactSending(true);
-    setContactError('');
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(contactForm)
-      });
-      const responseBody = await response.text();
-      let result: { error?: string; message?: string } = {};
-
-      if (responseBody) {
-        try {
-          result = JSON.parse(responseBody) as typeof result;
-        } catch {
-          throw new Error(
-            `Contact API returned an invalid response (HTTP ${response.status}). Use Vercel's dev server locally or deploy the API function.`
-          );
-        }
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || `Contact API request failed (HTTP ${response.status}).`
-        );
-      }
-      if (!result.message) {
-        throw new Error('Contact API returned an empty response. Please try again later.');
-      }
-
-      setContactSent(true);
-      setContactForm({ name: '', email: '', message: '' });
-      showToast('✓ Message sent successfully.');
-      window.setTimeout(() => {
-        setContactSent(false);
-      }, 3500);
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : 'Unable to send your message. Please try again.';
-      setContactError(message);
-      showToast(`✕ ${message}`);
-    } finally {
-      setContactSending(false);
-    }
-  };
-
   // Line numbers array
   const lineNumbers = Array.from({ length: 42 }, (_, i) => i + 1);
 
@@ -536,12 +474,6 @@ export default function App() {
                 setProjectFilter={setProjectFilter}
                 filteredProjects={filteredProjects}
                 experienceData={EXPERIENCE_DATA}
-                contactForm={contactForm}
-                setContactForm={setContactForm}
-                contactSent={contactSent}
-                contactSending={contactSending}
-                contactError={contactError}
-                handleContactSubmit={handleContactSubmit}
               />
             </div>
 

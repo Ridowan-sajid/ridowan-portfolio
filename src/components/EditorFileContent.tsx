@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Dispatch, FormEvent, SetStateAction } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import {
-  CheckCircle2,
   Command,
   Copy,
   ExternalLink,
@@ -9,12 +8,10 @@ import {
   GraduationCap,
   Layers,
   Phone,
-  Send,
   Terminal as TerminalIcon,
   X
 } from 'lucide-react';
 import type {
-  ContactForm,
   ExperienceRecord,
   FileId,
   ProjectCategory,
@@ -84,12 +81,6 @@ interface EditorFileContentProps {
   setProjectFilter: Dispatch<SetStateAction<ProjectCategory | 'All'>>;
   filteredProjects: ProjectRecord[];
   experienceData: ExperienceRecord[];
-  contactForm: ContactForm;
-  setContactForm: Dispatch<SetStateAction<ContactForm>>;
-  contactSent: boolean;
-  contactSending: boolean;
-  contactError: string;
-  handleContactSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
 }
 
 export function EditorFileContent({
@@ -104,13 +95,7 @@ export function EditorFileContent({
   projectFilter,
   setProjectFilter,
   filteredProjects,
-  experienceData,
-  contactForm,
-  setContactForm,
-  contactSent,
-  contactSending,
-  contactError,
-  handleContactSubmit
+  experienceData
 }: EditorFileContentProps) {
   const [selectedProjectImage, setSelectedProjectImage] = useState<{
     src: string;
@@ -636,76 +621,6 @@ export function EditorFileContent({
                         </div>
                       </div>
 
-                      {/* <div className="contact-card">
-                        <h3 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '14px' }}>
-                          Send me a message
-                        </h3>
-
-                        <form onSubmit={handleContactSubmit}>
-                          <div className="form-group">
-                            <label className="form-label">Your name</label>
-                            <input
-                              type="text"
-                              className="form-input"
-                              placeholder="Jane Doe / Recruiter"
-                              value={contactForm.name}
-                              onChange={(e) =>
-                                setContactForm({ ...contactForm, name: e.target.value })
-                              }
-                              required
-                            />
-                          </div>
-
-                          <div className="form-group">
-                            <label className="form-label">Your email</label>
-                            <input
-                              type="email"
-                              className="form-input"
-                              placeholder="jane@company.com"
-                              value={contactForm.email}
-                              onChange={(e) =>
-                                setContactForm({ ...contactForm, email: e.target.value })
-                              }
-                              required
-                            />
-                          </div>
-
-                          <div className="form-group">
-                            <label className="form-label">Message</label>
-                            <textarea
-                              rows={3}
-                              className="form-textarea"
-                              placeholder="Let's discuss a full-stack role or software project..."
-                              value={contactForm.message}
-                              onChange={(e) =>
-                                setContactForm({ ...contactForm, message: e.target.value })
-                              }
-                              required
-                            />
-                          </div>
-
-                          <button type="submit" className="btn-primary" disabled={contactSending}>
-                            {contactSent ? (
-                              <>
-                                <CheckCircle2 size={15} />
-                                <span>200 OK — Message Sent</span>
-                              </>
-                            ) : contactSending ? (
-                              <span>Sending message...</span>
-                            ) : (
-                              <>
-                                <Send size={15} />
-                                <span>Send Message</span>
-                              </>
-                            )}
-                          </button>
-                          {contactError && (
-                            <p className="contact-form-error" role="alert">
-                              {contactError}
-                            </p>
-                          )}
-                        </form>
-                      </div> */}
                     </div>
                   </div>
                 )}
