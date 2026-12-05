@@ -230,7 +230,9 @@ const EXPERIENCE_DATA: ExperienceRecord[] = [
 export default function App() {
   const [openTabs, setOpenTabs] = useState<FileId[]>(['README.md', 'projects.tsx', 'experience.log']);
   const [activeFile, setActiveFile] = useState<FileId | null>('README.md');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window === 'undefined' || window.innerWidth > 720
+  );
   const [folderExpanded, setFolderExpanded] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
