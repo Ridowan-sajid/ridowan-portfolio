@@ -195,7 +195,10 @@ export default function App() {
   ]);
   const termEndRef = useRef<HTMLDivElement>(null);
 
-  const emailAddress = 'developer@portfolio.dev';
+  const emailAddress = 'sajidridowan7@gmail.com';
+  const linkedInUrl = 'https://www.linkedin.com/in/ridowan-sajid/';
+  const githubUrl = 'https://github.com/Ridowan-sajid';
+  const phoneNumber = '01784413925';
 
   // Trigger toast helper
   const showToast = (msg: string) => {
@@ -428,6 +431,9 @@ export default function App() {
                 openFile={openFile}
                 copyToClipboard={copyToClipboard}
                 emailAddress={emailAddress}
+                linkedInUrl={linkedInUrl}
+                githubUrl={githubUrl}
+                phoneNumber={phoneNumber}
                 setTerminalOpen={setTerminalOpen}
                 projectFilter={projectFilter}
                 setProjectFilter={setProjectFilter}

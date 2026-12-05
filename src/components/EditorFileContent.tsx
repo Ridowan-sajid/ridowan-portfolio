@@ -5,9 +5,11 @@ import {
   Command,
   Copy,
   Cpu,
+  ExternalLink,
   GitBranch,
   Globe,
   Layers,
+  Phone,
   Send,
   Terminal as TerminalIcon
 } from 'lucide-react';
@@ -22,11 +24,33 @@ import type {
   ProjectView
 } from '../types/portfolio';
 
+function LinkedInIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M8 10v6M8 7h.01M12 16v-3a2 2 0 0 1 4 0v3" />
+    </svg>
+  );
+}
+
 interface EditorFileContentProps {
   activeFile: FileId | null;
   openFile: (fileId: FileId) => void;
   copyToClipboard: (text: string, label?: string) => void;
   emailAddress: string;
+  linkedInUrl: string;
+  githubUrl: string;
+  phoneNumber: string;
   setTerminalOpen: Dispatch<SetStateAction<boolean>>;
   projectFilter: ProjectCategory | 'All';
   setProjectFilter: Dispatch<SetStateAction<ProjectCategory | 'All'>>;
@@ -48,6 +72,9 @@ export function EditorFileContent({
   openFile,
   copyToClipboard,
   emailAddress,
+  linkedInUrl,
+  githubUrl,
+  phoneNumber,
   setTerminalOpen,
   projectFilter,
   setProjectFilter,
@@ -83,9 +110,9 @@ export function EditorFileContent({
                    ========================================================= */}
                 {activeFile === 'README.md' && (
                   <div>
-                    <div className="code-comment">
+                    {/* <div className="code-comment">
                       // README.md — Engineering Profile & Architecture Overview
-                    </div>
+                    </div> */}
 
                     <div className="hero-badge">
                       <span className="pulse-dot" />
@@ -93,14 +120,15 @@ export function EditorFileContent({
                     </div>
 
                     <h1 className="hero-title">
-                      Full-Stack Software Engineer building <span>resilient systems</span> & crisp web interfaces.
+                      <strong>Ridowan Ul Alam</strong>
+                      <br />
+                     <span>Software Engineer</span>
                     </h1>
 
                     <p className="hero-subtitle">
-                      I specialize in architecting database-driven enterprise applications with{' '}
-                      <strong style={{ color: '#e4e4e7' }}>C#, .NET Core, and PostgreSQL</strong>, automating cloud messaging via{' '}
-                      <strong style={{ color: '#e4e4e7' }}>Meta WhatsApp APIs</strong>, and crafting high-precision{' '}
-                      <strong style={{ color: '#e4e4e7' }}>React</strong> frontends with custom CSS.
+                      Software Engineer with <strong style={{ color: '#e4e4e7' }}>3+ years of experience</strong> building and maintaining scalable web applications using C#, 
+                      <strong style={{ color: '#e4e4e7' }}>.NET Core, ASP.NET MVC, Web API, and JavaScript</strong>. Experienced with <strong style={{ color: '#e4e4e7' }}>PostgreSQL REST API</strong> design. Delivered 
+                      measurable gains in performance and user engagement, and works well in cross-functional teams.
                     </p>
 
                     <div className="hero-actions">
@@ -121,6 +149,31 @@ export function EditorFileContent({
                         <Copy size={15} />
                         <span>{emailAddress}</span>
                       </button>
+
+                      <a
+                        className="btn-secondary"
+                        href={linkedInUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <LinkedInIcon />
+                        <span>LinkedIn</span>
+                      </a>
+
+                      <a
+                        className="btn-secondary"
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink size={15} />
+                        <span>GitHub</span>
+                      </a>
+
+                      <a className="btn-secondary" href={`tel:${phoneNumber}`}>
+                        <Phone size={15} />
+                        <span>{phoneNumber}</span>
+                      </a>
                     </div>
 
                     {/* Interactive Full-Stack Pipeline Overview */}
@@ -554,13 +607,15 @@ export function EditorFileContent({
                             marginBottom: '16px'
                           }}
                         >
-                          Click any endpoint below to copy directly to your clipboard.
+                          Use the copy buttons or open a profile or phone link directly.
                         </p>
 
                         <div className="contact-field-item">
                           <div>
                             <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>EMAIL</div>
-                            <div style={{ color: 'var(--accent-cyan)' }}>{emailAddress}</div>
+                            <a href={`mailto:${emailAddress}`} style={{ color: 'var(--accent-cyan)' }}>
+                              {emailAddress}
+                            </a>
                           </div>
                           <button
                             className="btn-secondary"
@@ -573,13 +628,60 @@ export function EditorFileContent({
 
                         <div className="contact-field-item">
                           <div>
-                            <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>GITHUB</div>
-                            <div>github.com/fullstack-dev</div>
+                            <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>LINKEDIN</div>
+                            <a
+                              href={linkedInUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ color: 'var(--accent-cyan)' }}
+                            >
+                              linkedin.com/in/ridowan-sajid
+                            </a>
                           </div>
                           <button
                             className="btn-secondary"
                             style={{ padding: '5px 9px' }}
-                            onClick={() => copyToClipboard('https://github.com', 'GitHub URL copied')}
+                            onClick={() => copyToClipboard(linkedInUrl, 'LinkedIn URL copied')}
+                            aria-label="Copy LinkedIn URL"
+                          >
+                            <Copy size={13} />
+                          </button>
+                        </div>
+
+                        <div className="contact-field-item">
+                          <div>
+                            <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>GITHUB</div>
+                            <a
+                              href={githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ color: 'var(--accent-cyan)' }}
+                            >
+                              github.com/Ridowan-sajid
+                            </a>
+                          </div>
+                          <button
+                            className="btn-secondary"
+                            style={{ padding: '5px 9px' }}
+                            onClick={() => copyToClipboard(githubUrl, 'GitHub URL copied')}
+                            aria-label="Copy GitHub URL"
+                          >
+                            <Copy size={13} />
+                          </button>
+                        </div>
+
+                        <div className="contact-field-item">
+                          <div>
+                            <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>PHONE</div>
+                            <a href={`tel:${phoneNumber}`} style={{ color: 'var(--accent-cyan)' }}>
+                              {phoneNumber}
+                            </a>
+                          </div>
+                          <button
+                            className="btn-secondary"
+                            style={{ padding: '5px 9px' }}
+                            onClick={() => copyToClipboard(phoneNumber, 'Phone number copied')}
+                            aria-label="Copy phone number"
                           >
                             <Copy size={13} />
                           </button>
