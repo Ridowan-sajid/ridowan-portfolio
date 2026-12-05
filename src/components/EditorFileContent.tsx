@@ -1,17 +1,17 @@
+import { useEffect, useRef, useState } from 'react';
 import type { Dispatch, FormEvent, SetStateAction } from 'react';
 import {
-  ArrowRight,
   CheckCircle2,
   Command,
   Copy,
-  Cpu,
   ExternalLink,
   GitBranch,
-  Globe,
+  GraduationCap,
   Layers,
   Phone,
   Send,
-  Terminal as TerminalIcon
+  Terminal as TerminalIcon,
+  X
 } from 'lucide-react';
 import type {
   ContactForm,
@@ -19,9 +19,7 @@ import type {
   FileId,
   PackageDependencies,
   ProjectCategory,
-  ProjectId,
-  ProjectRecord,
-  ProjectView
+  ProjectRecord
 } from '../types/portfolio';
 
 function LinkedInIcon({ size = 15 }: { size?: number }) {
@@ -86,16 +84,14 @@ interface EditorFileContentProps {
   projectFilter: ProjectCategory | 'All';
   setProjectFilter: Dispatch<SetStateAction<ProjectCategory | 'All'>>;
   filteredProjects: ProjectRecord[];
-  projectViewModes: Record<ProjectId, ProjectView>;
-  toggleProjectView: (projectId: ProjectId, mode: ProjectView) => void;
-  showDiff: boolean;
-  setShowDiff: Dispatch<SetStateAction<boolean>>;
   experienceData: ExperienceRecord[];
   packageDeps: PackageDependencies;
   contactForm: ContactForm;
   setContactForm: Dispatch<SetStateAction<ContactForm>>;
   contactSent: boolean;
-  handleContactSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  contactSending: boolean;
+  contactError: string;
+  handleContactSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
 }
 
 export function EditorFileContent({
@@ -110,17 +106,41 @@ export function EditorFileContent({
   projectFilter,
   setProjectFilter,
   filteredProjects,
-  projectViewModes,
-  toggleProjectView,
-  showDiff,
-  setShowDiff,
   experienceData,
   packageDeps,
   contactForm,
   setContactForm,
   contactSent,
+  contactSending,
+  contactError,
   handleContactSubmit
 }: EditorFileContentProps) {
+  const [selectedProjectImage, setSelectedProjectImage] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+  const lightboxCloseButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!selectedProjectImage) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProjectImage(null);
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    lightboxCloseButtonRef.current?.focus();
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedProjectImage]);
+
   return (
     <div className="editor-content-pane">
                 {/* EMPTY STATE IF ALL TABS CLOSED */}
@@ -153,7 +173,7 @@ export function EditorFileContent({
                     <h1 className="hero-title">
                       <strong>Ridowan Ul Alam</strong>
                       <br />
-                     <span>Software Engineer</span>
+                     <span>Software Engineer </span>
                     </h1>
 
                     <p className="hero-subtitle">
@@ -207,22 +227,27 @@ export function EditorFileContent({
                       </a>
                     </div>
 
+                    <section className="education-card" aria-labelledby="education-heading">
+                      <div className="education-heading" id="education-heading">
+                        <GraduationCap size={17} />
+                        <span>EDUCATION</span>
+                      </div>
+                      <h2 className="education-institution">
+                        American International University-Bangladesh
+                      </h2>
+                      <p className="education-degree">
+                        B.Sc. in Computer Science &amp; Engineering
+                        <span>Major: Software Engineering</span>
+                      </p>
+                    </section>
+
                     {/* Interactive Full-Stack Pipeline Overview */}
                     <div className="system-overview-card">
-                      <div className="card-header-bar">
+                      {/* <div className="card-header-bar">
                         <div className="card-header-title">
                           <Cpu size={16} color="#38bdf8" />
                           <span>CORE_ENGINEERING_STACK.svg — End-to-End Delivery Flow</span>
                         </div>
-                        {/* <span
-                          style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '11px',
-                            color: 'var(--accent-emerald)'
-                          }}
-                        >
-                          99.9% Production Focus
-                        </span> */}
                       </div>
 
                       <div className="arch-pipeline">
@@ -257,10 +282,10 @@ export function EditorFileContent({
                             Meta WhatsApp Cloud API automation & Vercel CI/CD pipelines.
                           </div>
                         </div>
-                      </div>
+                      </div> */}
 
                       <div className="skills-manifest">
-                        <div className="skills-manifest-title">ENGINEERING_SKILLS.json</div>
+                        <div className="skills-manifest-title">ENGINEERING_SKILLS</div>
                         <div className="skills-grid">
                           {skillCategories.map((category) => (
                             <div key={category.name} className="arch-node">
@@ -354,7 +379,6 @@ export function EditorFileContent({
 
                     <div className="projects-grid">
                       {filteredProjects.map((proj) => {
-                        const mode = projectViewModes[proj.id] || 'preview';
                         return (
                           <article key={proj.id} className="project-card">
                             <div className="project-top">
@@ -363,24 +387,6 @@ export function EditorFileContent({
                                   export const module = "{proj.category}";
                                 </div>
                                 <h3 className="project-title">{proj.title}</h3>
-                              </div>
-
-                              {/* Interactive UI Preview vs System Flow Toggle */}
-                              <div className="view-toggle-group">
-                                <button
-                                  className={`view-toggle-btn ${mode === 'preview' ? 'active' : ''}`}
-                                  onClick={() => toggleProjectView(proj.id, 'preview')}
-                                >
-                                  <Globe size={13} />
-                                  <span>UI Preview</span>
-                                </button>
-                                <button
-                                  className={`view-toggle-btn ${mode === 'diagram' ? 'active' : ''}`}
-                                  onClick={() => toggleProjectView(proj.id, 'diagram')}
-                                >
-                                  <Cpu size={13} />
-                                  <span>System Flow</span>
-                                </button>
                               </div>
                             </div>
 
@@ -395,9 +401,39 @@ export function EditorFileContent({
                               ))}
                             </div>
 
-                            {/* Interactive Switchable Box */}
-                            <div className="project-visual-box">
-                              {mode === 'preview' ? (
+                            <div
+                              className={`project-visual-box ${proj.image?.length ? 'has-project-image' : ''}`}
+                            >
+                              {proj.image?.length ? (
+                                <figure className="project-image-frame">
+                                  <div
+                                    className={`project-image-gallery ${proj.image.length > 1 ? 'has-multiple-images' : ''}`}
+                                  >
+                                    {proj.image.map((image, index) => (
+                                      <button
+                                        key={`${proj.id}-${index}`}
+                                        type="button"
+                                        className="project-image-trigger"
+                                        onClick={() =>
+                                          setSelectedProjectImage({
+                                            src: image,
+                                            alt: `${proj.title} preview ${index + 1}`
+                                          })
+                                        }
+                                        aria-label={`View ${proj.title} preview ${index + 1} full screen`}
+                                      >
+                                        <img
+                                          className="project-preview-image"
+                                          src={image}
+                                          alt={`${proj.title} preview ${index + 1}`}
+                                          loading="lazy"
+                                        />
+                                      </button>
+                                    ))}
+                                  </div>
+                                 
+                                </figure>
+                              ) : (
                                 <div className="mockup-window">
                                   <div className="mockup-topbar">
                                     <span className="dot dot-red" style={{ width: 8, height: 8 }} />
@@ -414,62 +450,6 @@ export function EditorFileContent({
                                     ))}
                                   </div>
                                 </div>
-                              ) : (
-                                <div>
-                                  <div
-                                    style={{
-                                      fontFamily: 'var(--font-mono)',
-                                      fontSize: '11px',
-                                      color: 'var(--accent-cyan)',
-                                      marginBottom: '12px'
-                                    }}
-                                  >
-                                    // ARCHITECTURE DATA FLOW DIAGRAM
-                                  </div>
-                                  <div
-                                    style={{
-                                      display: 'grid',
-                                      gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-                                      gap: '10px'
-                                    }}
-                                  >
-                                    {proj.diagramNodes.map((node, idx) => (
-                                      <div
-                                        key={idx}
-                                        style={{
-                                          background: '#121720',
-                                          border: '1px solid #2a3342',
-                                          borderRadius: '6px',
-                                          padding: '12px'
-                                        }}
-                                      >
-                                        <div
-                                          style={{
-                                            fontFamily: 'var(--font-mono)',
-                                            fontSize: '10px',
-                                            color: 'var(--accent-amber)',
-                                            marginBottom: '4px'
-                                          }}
-                                        >
-                                          {node.step}
-                                        </div>
-                                        <div
-                                          style={{
-                                            fontSize: '13px',
-                                            fontWeight: 600,
-                                            color: '#f4f4f5',
-                                            marginBottom: '3px'
-                                          }}
-                                        >
-                                          {node.name}
-                                        </div>
-                                        <div style={{ fontSize: '11.5px', color: 'var(--text-muted)' }}>
-                                          {node.detail}
-                                        </div>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
                               )}
                             </div>
 
@@ -481,22 +461,6 @@ export function EditorFileContent({
                                   </span>
                                 ))}
                               </div>
-
-                              <button
-                                className="btn-secondary"
-                                style={{ padding: '5px 11px', fontSize: '11.5px' }}
-                                onClick={() =>
-                                  toggleProjectView(
-                                    proj.id,
-                                    mode === 'preview' ? 'diagram' : 'preview'
-                                  )
-                                }
-                              >
-                                <span>
-                                  {mode === 'preview' ? 'Inspect Architecture' : 'Show UI Preview'}
-                                </span>
-                                <ArrowRight size={13} />
-                              </button>
                             </div>
                           </article>
                         );
@@ -524,12 +488,12 @@ export function EditorFileContent({
                         </p>
                       </div>
 
-                      <button
+                      {/* <button
                         className={`filter-pill ${showDiff ? 'active' : ''}`}
                         onClick={() => setShowDiff((prev) => !prev)}
                       >
                         {showDiff ? '✓ Impact Diff Visible' : '+ Show Impact Diff'}
-                      </button>
+                      </button> */}
                     </div>
 
                     <div className="git-timeline">
@@ -639,9 +603,9 @@ export function EditorFileContent({
                    ========================================================= */}
                 {activeFile === 'contact.ts' && (
                   <div>
-                    <div className="code-comment">
+                    {/* <div className="code-comment">
                       // contact.ts — Direct Communication Endpoints & Quick Message Payload
-                    </div>
+                    </div> */}
 
                     <div className="contact-grid">
                       <div className="contact-card">
@@ -745,14 +709,14 @@ export function EditorFileContent({
                         </div>
                       </div>
 
-                      <div className="contact-card">
+                      {/* <div className="contact-card">
                         <h3 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '14px' }}>
-                          Send JSON Message Payload
+                          Send me a message
                         </h3>
 
                         <form onSubmit={handleContactSubmit}>
                           <div className="form-group">
-                            <label className="form-label">senderName: string</label>
+                            <label className="form-label">Your name</label>
                             <input
                               type="text"
                               className="form-input"
@@ -766,7 +730,7 @@ export function EditorFileContent({
                           </div>
 
                           <div className="form-group">
-                            <label className="form-label">replyToEmail: string</label>
+                            <label className="form-label">Your email</label>
                             <input
                               type="email"
                               className="form-input"
@@ -780,7 +744,7 @@ export function EditorFileContent({
                           </div>
 
                           <div className="form-group">
-                            <label className="form-label">messageBody: string</label>
+                            <label className="form-label">Message</label>
                             <textarea
                               rows={3}
                               className="form-textarea"
@@ -793,22 +757,53 @@ export function EditorFileContent({
                             />
                           </div>
 
-                          <button type="submit" className="btn-primary">
+                          <button type="submit" className="btn-primary" disabled={contactSending}>
                             {contactSent ? (
                               <>
                                 <CheckCircle2 size={15} />
                                 <span>200 OK — Message Sent</span>
                               </>
+                            ) : contactSending ? (
+                              <span>Sending message...</span>
                             ) : (
                               <>
                                 <Send size={15} />
-                                <span>POST /api/contact</span>
+                                <span>Send Message</span>
                               </>
                             )}
                           </button>
+                          {contactError && (
+                            <p className="contact-form-error" role="alert">
+                              {contactError}
+                            </p>
+                          )}
                         </form>
-                      </div>
+                      </div> */}
                     </div>
+                  </div>
+                )}
+                {selectedProjectImage && (
+                  <div
+                    className="project-image-lightbox"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={selectedProjectImage.alt}
+                    onClick={() => setSelectedProjectImage(null)}
+                  >
+                    <button
+                      ref={lightboxCloseButtonRef}
+                      type="button"
+                      className="project-image-lightbox-close"
+                      onClick={() => setSelectedProjectImage(null)}
+                      aria-label="Close full-screen image"
+                    >
+                      <X size={24} />
+                    </button>
+                    <img
+                      src={selectedProjectImage.src}
+                      alt={selectedProjectImage.alt}
+                      onClick={(event) => event.stopPropagation()}
+                    />
                   </div>
                 )}
     </div>

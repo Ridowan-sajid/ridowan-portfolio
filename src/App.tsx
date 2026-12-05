@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, MouseEvent as ReactMouseEvent } from 'react';
 import './App.css';
+import gaming_web_1 from './assets/images/gaming_web_1.png';
+import gaming_web_2 from './assets/images/gaming_web_2.png';
+import alayna_1 from './assets/images/alayna_1.png';
+import alayna_2 from './assets/images/alayna_2.png';
 import {
   FileCode,
   FileText,
@@ -25,9 +29,7 @@ import type {
   FileId,
   PackageDependencies,
   ProjectCategory,
-  ProjectId,
-  ProjectRecord,
-  ProjectView
+  ProjectRecord
 } from './types/portfolio';
 
 // ============================================================================
@@ -44,65 +46,128 @@ const FILES: FileRecord[] = [
 ];
 
 const PROJECTS_DATA: ProjectRecord[] = [
+  // {
+  //   id: 'erp-crm',
+  //   title: 'Enterprise ERP & CRM Operations Suite',
+  //   category: 'Full-Stack',
+  //   description:
+  //     'Engineered multi-module enterprise resource planning and customer relationship workflows featuring high-density Syncfusion EJ2 data grids, role-based access control, and optimized PostgreSQL reporting pipelines.',
+  //   metrics: ['⚡ -65% Query Execution Time', '📊 50k+ Daily Records Processed', '🔒 RBAC & Audit Logging'],
+  //   tech: ['C#', '.NET Core', 'PostgreSQL', 'Syncfusion EJ2', 'jQuery', 'REST API'],
+  //   url: 'https://erp-demo.internal.dev',
+  //   mockupStats: [
+  //     { label: 'Active Orders', val: '1,428' },
+  //     { label: 'Avg Query Latency', val: '38 ms' },
+  //     { label: 'SLA Uptime', val: '99.96%' }
+  //   ],
+  // },
   {
-    id: 'erp-crm',
-    title: 'Enterprise ERP & CRM Operations Suite',
+    id: 'gaming-community',
+    title: 'Gaming Community Website',
     category: 'Full-Stack',
     description:
-      'Engineered multi-module enterprise resource planning and customer relationship workflows featuring high-density Syncfusion EJ2 data grids, role-based access control, and optimized PostgreSQL reporting pipelines.',
-    metrics: ['⚡ -65% Query Execution Time', '📊 50k+ Daily Records Processed', '🔒 RBAC & Audit Logging'],
-    tech: ['C#', '.NET Core', 'PostgreSQL', 'Syncfusion EJ2', 'jQuery', 'REST API'],
-    url: 'https://erp-demo.internal.dev',
-    mockupStats: [
-      { label: 'Active Orders', val: '1,428' },
-      { label: 'Avg Query Latency', val: '38 ms' },
-      { label: 'SLA Uptime', val: '99.96%' }
+      'Built a responsive gaming community where users can register, log in, publish game posts, browse categories such as Action, search for posts, and discuss them through threaded comments and replies.',
+    metrics: [
+      'User registration & login',
+      'Game posts with threaded replies',
+      'Search, categories & responsive UI'
     ],
-    diagramNodes: [
-      { step: '01 / CLIENT', name: 'EJ2 Grid & UI', detail: 'Virtual scrolling & batch edits' },
-      { step: '02 / API LAYER', name: '.NET Core Web API', detail: 'JWT Auth + DTO Validation' },
-      { step: '03 / DATA ENGINE', name: 'PostgreSQL', detail: 'Indexed CTEs & Stored Procs' }
-    ]
-  },
-  {
-    id: 'whatsapp-automation',
-    title: 'Meta WhatsApp Cloud API Automation Engine',
-    category: 'Backend / APIs',
-    description:
-      'Built an automated customer messaging and webhook processing service integrating Meta WhatsApp Cloud API templates, dynamic parameter injection, delivery status tracking, and retry queues.',
-    metrics: ['📨 10k+ Webhook Events/Day', '⏱️ <120ms Webhook Ack', '🔄 Idempotent Retry Queue'],
-    tech: ['Node.js', '.NET', 'Meta WhatsApp API', 'Webhooks', 'PostgreSQL', 'JSON'],
-    url: 'https://api.messaging-engine.dev/webhooks',
+    tech: ['Python', 'Django', 'HTML', 'CSS', 'Bootstrap', 'JavaScript', 'SQLite'],
+    image: [gaming_web_1, gaming_web_2],
+    url: 'Gaming Community Website',
     mockupStats: [
-      { label: 'Templates Sent', val: '12,840' },
-      { label: 'Delivery Rate', val: '99.4%' },
-      { label: 'Webhook Latency', val: '84 ms' }
+      { label: 'Community', val: 'Game discussions' },
+      { label: 'Categories', val: 'Action & more' },
+      { label: 'Posts', val: 'Comments & replies' }
     ],
-    diagramNodes: [
-      { step: '01 / TRIGGER', name: 'CRM Event Hook', detail: 'Order / Ticket state change' },
-      { step: '02 / BROKER', name: 'Template Dispatcher', detail: 'Rate limiting & payload sign' },
-      { step: '03 / EXTERNAL', name: 'Meta Cloud API', detail: 'Async status callbacks' }
-    ]
   },
+  // {
+  //   id: 'whatsapp-automation',
+  //   title: 'Meta WhatsApp Cloud API Automation Engine',
+  //   category: 'Backend / APIs',
+  //   description:
+  //     'Built an automated customer messaging and webhook processing service integrating Meta WhatsApp Cloud API templates, dynamic parameter injection, delivery status tracking, and retry queues.',
+  //   metrics: ['📨 10k+ Webhook Events/Day', '⏱️ <120ms Webhook Ack', '🔄 Idempotent Retry Queue'],
+  //   tech: ['Node.js', '.NET', 'Meta WhatsApp API', 'Webhooks', 'PostgreSQL', 'JSON'],
+  //   url: 'https://api.messaging-engine.dev/webhooks',
+  //   mockupStats: [
+  //     { label: 'Templates Sent', val: '12,840' },
+  //     { label: 'Delivery Rate', val: '99.4%' },
+  //     { label: 'Webhook Latency', val: '84 ms' }
+  //   ],
+  // },
   {
     id: 'alynas-resort',
-    title: "Alyna's Resort Multi-Page Web Platform",
+    title: "Hotel the Grand Alayna",
     category: 'Frontend',
     description:
       'Designed and built a high-craft, responsive hospitality web platform with custom CSS architecture, interactive room booking previews, smooth page transitions, and zero layout shift.',
     metrics: ['🚀 99 Lighthouse Performance', '📱 100% Responsive Fluid Grid', '✨ Custom CSS Design System'],
-    tech: ['React', 'Vite', 'Custom CSS', 'Responsive UI', 'Vercel'],
-    url: 'https://alynas-resort.vercel.app',
+    tech: ['React', 'Vite', 'Supabase', 'Responsive UI', 'Vercel'],
+    image: [alayna_1, alayna_2],
+    url: 'https://hotelthegrandalayna.com/',
     mockupStats: [
       { label: 'First Contentful Paint', val: '0.6 s' },
       { label: 'Layout Shift (CLS)', val: '0.00' },
       { label: 'Mobile Score', val: '99 / 100' }
     ],
-    diagramNodes: [
-      { step: '01 / EDGE CDN', name: 'Vercel Edge Network', detail: 'Static asset caching' },
-      { step: '02 / UI LAYER', name: 'React Component Tree', detail: 'Modular route views' },
-      { step: '03 / STYLING', name: 'Custom CSS Tokens', detail: 'Zero-bloat fluid variables' }
-    ]
+  },
+  {
+    id: 'altiosforce',
+    title: 'AltiosForce (AltiosDev)',
+    category: 'Full-Stack',
+    description:
+      'Contributed as part of a three-engineer team to a project management and financial operations platform, implementing project creation, task management, and financial data handling.',
+    metrics: [
+      'Contributed in a 3-engineer team',
+      'Project creation & task management',
+      'Financial operations'
+    ],
+    tech: ['.NET 7', 'MySQL', 'JavaScript', 'jQuery'],
+    url: 'AltiosForce project',
+    mockupStats: [
+      { label: 'Projects', val: 'Create & manage' },
+      { label: 'Tasks', val: 'Track work' },
+      { label: 'Operations', val: 'Financial data' }
+    ],
+  },
+  {
+    id: 'ecommerce-platform',
+    title: 'E-Commerce Website',
+    category: 'Backend / APIs',
+    description:
+      'Built an e-commerce platform with JWT-secured Admin and User roles, full CRUD order management with product and user details, and APIs documented and tested through Swagger.',
+    metrics: [
+      'JWT-secured Admin & User roles',
+      'Full CRUD order management',
+      'Swagger API documentation & testing'
+    ],
+    tech: ['ASP.NET Core', 'Web API', 'JWT', 'Swagger'],
+    url: 'E-Commerce API',
+    mockupStats: [
+      { label: 'Access', val: 'Admin & User' },
+      { label: 'Orders', val: 'CRUD management' },
+      { label: 'API Docs', val: 'Swagger' }
+    ],
+  },
+  {
+    id: 'academiahub',
+    title: 'AcademiaHub',
+    category: 'Full-Stack',
+    description:
+      'Developed an online academy for course creation and enrollment with Student, Teacher, and Admin access, plus group discussions and content sharing for collaboration.',
+    metrics: [
+      'Course creation & enrollment',
+      'Student, Teacher & Admin roles',
+      'Group discussions & content sharing'
+    ],
+    tech: [],
+    url: 'AcademiaHub platform',
+    mockupStats: [
+      { label: 'Learning', val: 'Courses & enrollment' },
+      { label: 'Access', val: 'Three user roles' },
+      { label: 'Community', val: 'Discussions & sharing' }
+    ],
   }
 ];
 
@@ -196,14 +261,6 @@ export default function App() {
 
   // Projects state
   const [projectFilter, setProjectFilter] = useState<ProjectCategory | 'All'>('All');
-  const [projectViewModes, setProjectViewModes] = useState<Record<ProjectId, ProjectView>>({
-    'erp-crm': 'preview',
-    'whatsapp-automation': 'diagram',
-    'alynas-resort': 'preview'
-  });
-
-  // Experience state
-  const [showDiff, setShowDiff] = useState(true);
 
   // Contact form state
   const [contactForm, setContactForm] = useState<ContactForm>({
@@ -212,6 +269,8 @@ export default function App() {
     message: ''
   });
   const [contactSent, setContactSent] = useState(false);
+  const [contactSending, setContactSending] = useState(false);
+  const [contactError, setContactError] = useState('');
 
   // Terminal state
   const [termInput, setTermInput] = useState('');
@@ -364,19 +423,55 @@ export default function App() {
       ? PROJECTS_DATA
       : PROJECTS_DATA.filter((p) => p.category === projectFilter);
 
-  const toggleProjectView = (projectId: ProjectId, mode: ProjectView) => {
-    setProjectViewModes((prev) => ({ ...prev, [projectId]: mode }));
-  };
-
-  const handleContactSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!contactForm.name || !contactForm.email || !contactForm.message) return;
-    setContactSent(true);
-    showToast('✓ Payload dispatched! Thank you for reaching out.');
-    setTimeout(() => {
+    if (contactSending) return;
+
+    setContactSending(true);
+    setContactError('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(contactForm)
+      });
+      const responseBody = await response.text();
+      let result: { error?: string; message?: string } = {};
+
+      if (responseBody) {
+        try {
+          result = JSON.parse(responseBody) as typeof result;
+        } catch {
+          throw new Error(
+            `Contact API returned an invalid response (HTTP ${response.status}). Use Vercel's dev server locally or deploy the API function.`
+          );
+        }
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || `Contact API request failed (HTTP ${response.status}).`
+        );
+      }
+      if (!result.message) {
+        throw new Error('Contact API returned an empty response. Please try again later.');
+      }
+
+      setContactSent(true);
       setContactForm({ name: '', email: '', message: '' });
-      setContactSent(false);
-    }, 3500);
+      showToast('✓ Message sent successfully.');
+      window.setTimeout(() => {
+        setContactSent(false);
+      }, 3500);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Unable to send your message. Please try again.';
+      setContactError(message);
+      showToast(`✕ ${message}`);
+    } finally {
+      setContactSending(false);
+    }
   };
 
   // Line numbers array
@@ -463,15 +558,13 @@ export default function App() {
                 projectFilter={projectFilter}
                 setProjectFilter={setProjectFilter}
                 filteredProjects={filteredProjects}
-                projectViewModes={projectViewModes}
-                toggleProjectView={toggleProjectView}
-                showDiff={showDiff}
-                setShowDiff={setShowDiff}
                 experienceData={EXPERIENCE_DATA}
                 packageDeps={PACKAGE_DEPS}
                 contactForm={contactForm}
                 setContactForm={setContactForm}
                 contactSent={contactSent}
+                contactSending={contactSending}
+                contactError={contactError}
                 handleContactSubmit={handleContactSubmit}
               />
             </div>

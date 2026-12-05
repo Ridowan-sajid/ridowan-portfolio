@@ -1,6 +1,12 @@
 export type FileId = 'README.md' | 'projects.tsx' | 'experience.log' | 'package.json' | 'contact.ts';
-export type ProjectId = 'erp-crm' | 'whatsapp-automation' | 'alynas-resort';
-export type ProjectView = 'preview' | 'diagram';
+export type ProjectId =
+  | 'erp-crm'
+  | 'whatsapp-automation'
+  | 'alynas-resort'
+  | 'gaming-community'
+  | 'altiosforce'
+  | 'ecommerce-platform'
+  | 'academiahub';
 export type ProjectCategory = 'Full-Stack' | 'Backend / APIs' | 'Frontend';
 
 export interface ProjectRecord {
@@ -10,9 +16,9 @@ export interface ProjectRecord {
   description: string;
   metrics: string[];
   tech: string[];
+  image?: string[];
   url: string;
   mockupStats: Array<{ label: string; val: string }>;
-  diagramNodes: Array<{ step: string; name: string; detail: string }>;
 }
 
 export interface ExperienceRecord {

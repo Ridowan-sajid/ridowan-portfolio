@@ -2,6 +2,17 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Contact form email
+
+The contact form sends submissions through the Vercel serverless function in `api/contact.ts`.
+Set `RESEND_API_KEY` in the Vercel project environment variables before deploying. For local
+development, put the key in `.env.local` and run `npx vercel dev` so the `/api/contact` function
+is available. Vite's `npm run dev` serves only the frontend and does not run this API route. Never
+expose the key with a `VITE_` prefix or commit it.
+
+The function currently uses Resend's `onboarding@resend.dev` sender. For production delivery,
+verify a sending domain with Resend and update the function's `from` address to that domain.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
