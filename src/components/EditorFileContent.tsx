@@ -17,7 +17,6 @@ import type {
   ContactForm,
   ExperienceRecord,
   FileId,
-  PackageDependencies,
   ProjectCategory,
   ProjectRecord
 } from '../types/portfolio';
@@ -85,7 +84,6 @@ interface EditorFileContentProps {
   setProjectFilter: Dispatch<SetStateAction<ProjectCategory | 'All'>>;
   filteredProjects: ProjectRecord[];
   experienceData: ExperienceRecord[];
-  packageDeps: PackageDependencies;
   contactForm: ContactForm;
   setContactForm: Dispatch<SetStateAction<ContactForm>>;
   contactSent: boolean;
@@ -107,7 +105,6 @@ export function EditorFileContent({
   setProjectFilter,
   filteredProjects,
   experienceData,
-  packageDeps,
   contactForm,
   setContactForm,
   contactSent,
@@ -529,77 +526,7 @@ export function EditorFileContent({
                 )}
 
                 {/* =========================================================
-                    VIEW 4: package.json (SKILLS & DEPENDENCIES)
-                   ========================================================= */}
-                {activeFile === 'package.json' && (
-                  <div>
-                    <div className="code-comment">
-                      // package.json — Core Technical Dependencies & Production Tooling
-                    </div>
-
-                    <div className="json-container">
-                      <div style={{ color: 'var(--text-secondary)' }}>{'{'}</div>
-                      <div style={{ paddingLeft: '18px' }}>
-                        <span className="code-fn">"name"</span>:{' '}
-                        <span className="code-str">"fullstack-software-engineer"</span>,
-                      </div>
-                      <div style={{ paddingLeft: '18px', marginBottom: '12px' }}>
-                        <span className="code-fn">"version"</span>:{' '}
-                        <span className="code-str">"2026.12.0"</span>,
-                      </div>
-
-                      {/* Backend */}
-                      <div style={{ paddingLeft: '18px', marginBottom: '14px' }}>
-                        <span className="code-fn">"backendAndApis"</span>: {'{'}
-                        {packageDeps.backendAndApis.map((dep) => (
-                          <div key={dep.name} className="json-dep-row" style={{ paddingLeft: '20px' }}>
-                            <div>
-                              <span className="code-str">"{dep.name}"</span>:{' '}
-                              <span className="code-num">"{dep.version}"</span>
-                            </div>
-                            <span className="json-note">// {dep.note}</span>
-                          </div>
-                        ))}
-                        {'},'}
-                      </div>
-
-                      {/* Frontend */}
-                      <div style={{ paddingLeft: '18px', marginBottom: '14px' }}>
-                        <span className="code-fn">"frontendAndUi"</span>: {'{'}
-                        {packageDeps.frontendAndUi.map((dep) => (
-                          <div key={dep.name} className="json-dep-row" style={{ paddingLeft: '20px' }}>
-                            <div>
-                              <span className="code-str">"{dep.name}"</span>:{' '}
-                              <span className="code-num">"{dep.version}"</span>
-                            </div>
-                            <span className="json-note">// {dep.note}</span>
-                          </div>
-                        ))}
-                        {'},'}
-                      </div>
-
-                      {/* Database & Infra */}
-                      <div style={{ paddingLeft: '18px' }}>
-                        <span className="code-fn">"databaseAndDevOps"</span>: {'{'}
-                        {packageDeps.databaseAndInfra.map((dep) => (
-                          <div key={dep.name} className="json-dep-row" style={{ paddingLeft: '20px' }}>
-                            <div>
-                              <span className="code-str">"{dep.name}"</span>:{' '}
-                              <span className="code-num">"{dep.version}"</span>
-                            </div>
-                            <span className="json-note">// {dep.note}</span>
-                          </div>
-                        ))}
-                        {'}'}
-                      </div>
-
-                      <div style={{ color: 'var(--text-secondary)' }}>{'}'}</div>
-                    </div>
-                  </div>
-                )}
-
-                {/* =========================================================
-                    VIEW 5: contact.ts (DIRECT CHANNELS & MESSAGE COMPOSER)
+                    VIEW 4: contact.ts (DIRECT CHANNELS & MESSAGE COMPOSER)
                    ========================================================= */}
                 {activeFile === 'contact.ts' && (
                   <div>

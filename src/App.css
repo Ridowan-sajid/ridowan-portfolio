@@ -1107,37 +1107,6 @@
     border-radius: 4px;
   }
 
-  /* package.json View */
-  .json-container {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 22px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .json-dep-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: background 0.15s ease;
-  }
-
-  .json-dep-row:hover {
-    background: rgba(56, 189, 248, 0.08);
-  }
-
-  .json-note {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
   /* contact.ts View */
   .contact-grid {
     display: grid;

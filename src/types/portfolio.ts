@@ -1,4 +1,4 @@
-export type FileId = 'README.md' | 'projects.tsx' | 'experience.log' | 'package.json' | 'contact.ts';
+export type FileId = 'README.md' | 'projects.tsx' | 'experience.log' | 'contact.ts';
 export type ProjectId =
   | 'erp-crm'
   | 'whatsapp-automation'
@@ -30,18 +30,6 @@ export interface ExperienceRecord {
   bullets: string[];
   diffBefore: string;
   diffAfter: string;
-}
-
-export interface PackageDependency {
-  name: string;
-  version: string;
-  note: string;
-}
-
-export interface PackageDependencies {
-  backendAndApis: PackageDependency[];
-  frontendAndUi: PackageDependency[];
-  databaseAndInfra: PackageDependency[];
 }
 
 export interface ContactForm {

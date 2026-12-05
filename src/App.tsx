@@ -8,7 +8,6 @@ import alayna_2 from './assets/images/alayna_2.png';
 import {
   FileCode,
   FileText,
-  FileJson,
   GitBranch
 } from 'lucide-react';
 import {
@@ -27,7 +26,6 @@ import type {
   ContactForm,
   ExperienceRecord,
   FileId,
-  PackageDependencies,
   ProjectCategory,
   ProjectRecord
 } from './types/portfolio';
@@ -41,7 +39,6 @@ const FILES: FileRecord[] = [
   { id: 'README.md', name: 'README.md', path: 'portfolio > src > README.md', icon: 'md', color: '#38bdf8' },
   { id: 'projects.tsx', name: 'projects.tsx', path: 'portfolio > src > projects.tsx', icon: 'tsx', color: '#38bdf8' },
   { id: 'experience.log', name: 'experience.log', path: 'portfolio > src > experience.log', icon: 'log', color: '#fbbf24' },
-  { id: 'package.json', name: 'package.json', path: 'portfolio > src > package.json', icon: 'json', color: '#34d399' },
   { id: 'contact.ts', name: 'contact.ts', path: 'portfolio > src > contact.ts', icon: 'ts', color: '#c084fc' }
 ];
 
@@ -228,24 +225,6 @@ const EXPERIENCE_DATA: ExperienceRecord[] = [
   }
 ];
 
-const PACKAGE_DEPS: PackageDependencies = {
-  backendAndApis: [
-    { name: 'csharp-dotnet-core', version: '^8.0.0', note: 'Enterprise REST APIs, background workers & business logic' },
-    { name: 'meta-whatsapp-cloud-api', version: '^19.0.0', note: 'Template messaging, webhook signature verification & delivery tracking' },
-    { name: 'nodejs-express', version: '^20.11.0', note: 'Lightweight microservices & webhook event relays' }
-  ],
-  frontendAndUi: [
-    { name: 'react', version: '^18.3.1', note: 'Component architecture, hooks & interactive state management' },
-    { name: 'custom-css-architecture', version: '^3.0.0', note: 'Tokenized CSS variables, fluid Grid/Flexbox & micro-interactions' },
-    { name: 'syncfusion-ej2-javascript', version: '^25.1.0', note: 'High-volume enterprise data grids, schedulers & Excel exports' }
-  ],
-  databaseAndInfra: [
-    { name: 'postgresql', version: '^16.2.0', note: 'Query tuning, complex joins, indexing & transactional integrity' },
-    { name: 'git-github-actions', version: '^2.44.0', note: 'Branch workflows, code reviews & automated CI/CD' },
-    { name: 'vercel-cloud', version: '^33.0.0', note: 'Edge deployments for modern React frontends' }
-  ]
-};
-
 // ============================================================================
 // MAIN APPLICATION COMPONENT
 // ============================================================================
@@ -363,7 +342,7 @@ export default function App() {
     } else if (cmd === 'ls') {
       nextHistory.push({
         type: 'out',
-        text: 'README.md    projects.tsx    experience.log    package.json    contact.ts'
+        text: 'README.md    projects.tsx    experience.log    contact.ts'
       });
     } else if (cmd === 'whoami') {
       nextHistory.push({
@@ -400,7 +379,6 @@ export default function App() {
   // File icon renderer
   const renderFileIcon = (file: FileRecord) => {
     if (file.icon === 'md') return <FileText size={14} color={file.color} />;
-    if (file.icon === 'json') return <FileJson size={14} color={file.color} />;
     if (file.icon === 'log') return <GitBranch size={14} color={file.color} />;
     return <FileCode size={14} color={file.color} />;
   };
@@ -410,8 +388,7 @@ export default function App() {
     { id: 'f1', label: 'Open src/README.md (Overview)', shortcut: 'File', action: () => openFile('README.md') },
     { id: 'f2', label: 'Open src/projects.tsx (Case Studies)', shortcut: 'File', action: () => openFile('projects.tsx') },
     { id: 'f3', label: 'Open src/experience.log (Git Career Log)', shortcut: 'File', action: () => openFile('experience.log') },
-    { id: 'f4', label: 'Open src/package.json (Tech Stack)', shortcut: 'File', action: () => openFile('package.json') },
-    { id: 'f5', label: 'Open src/contact.ts (Get in Touch)', shortcut: 'File', action: () => openFile('contact.ts') },
+    { id: 'f4', label: 'Open src/contact.ts (Get in Touch)', shortcut: 'File', action: () => openFile('contact.ts') },
     { id: 'a1', label: 'Copy Email Address to Clipboard', shortcut: 'Action', action: () => copyToClipboard(emailAddress, 'Email copied') },
     { id: 'a2', label: 'Toggle Integrated Terminal Drawer', shortcut: 'View', action: () => setTerminalOpen((p) => !p) }
   ];
@@ -559,7 +536,6 @@ export default function App() {
                 setProjectFilter={setProjectFilter}
                 filteredProjects={filteredProjects}
                 experienceData={EXPERIENCE_DATA}
-                packageDeps={PACKAGE_DEPS}
                 contactForm={contactForm}
                 setContactForm={setContactForm}
                 contactSent={contactSent}
