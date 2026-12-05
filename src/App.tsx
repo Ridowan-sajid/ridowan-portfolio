@@ -1,0 +1,486 @@
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent, MouseEvent as ReactMouseEvent } from 'react';
+import './App.css';
+import {
+  FileCode,
+  FileText,
+  FileJson,
+  GitBranch
+} from 'lucide-react';
+import {
+  ActivityBar,
+  CommandPalette,
+  EditorTabs,
+  ExplorerSidebar,
+  StatusBar,
+  TerminalDrawer,
+  ToastBanner,
+  TitleBar
+} from './components/IDEChrome';
+import { EditorFileContent } from './components/EditorFileContent';
+import type { CommandAction, ExplorerFile, TerminalEntry } from './components/IDEChrome';
+import type {
+  ContactForm,
+  ExperienceRecord,
+  FileId,
+  PackageDependencies,
+  ProjectCategory,
+  ProjectId,
+  ProjectRecord,
+  ProjectView
+} from './types/portfolio';
+
+// ============================================================================
+// DATA DEFINITIONS
+// ============================================================================
+type FileRecord = ExplorerFile & { id: FileId };
+
+const FILES: FileRecord[] = [
+  { id: 'README.md', name: 'README.md', path: 'portfolio > src > README.md', icon: 'md', color: '#38bdf8' },
+  { id: 'projects.tsx', name: 'projects.tsx', path: 'portfolio > src > projects.tsx', icon: 'tsx', color: '#38bdf8' },
+  { id: 'experience.log', name: 'experience.log', path: 'portfolio > src > experience.log', icon: 'log', color: '#fbbf24' },
+  { id: 'package.json', name: 'package.json', path: 'portfolio > src > package.json', icon: 'json', color: '#34d399' },
+  { id: 'contact.ts', name: 'contact.ts', path: 'portfolio > src > contact.ts', icon: 'ts', color: '#c084fc' }
+];
+
+const PROJECTS_DATA: ProjectRecord[] = [
+  {
+    id: 'erp-crm',
+    title: 'Enterprise ERP & CRM Operations Suite',
+    category: 'Full-Stack',
+    description:
+      'Engineered multi-module enterprise resource planning and customer relationship workflows featuring high-density Syncfusion EJ2 data grids, role-based access control, and optimized PostgreSQL reporting pipelines.',
+    metrics: ['⚡ -65% Query Execution Time', '📊 50k+ Daily Records Processed', '🔒 RBAC & Audit Logging'],
+    tech: ['C#', '.NET Core', 'PostgreSQL', 'Syncfusion EJ2', 'jQuery', 'REST API'],
+    url: 'https://erp-demo.internal.dev',
+    mockupStats: [
+      { label: 'Active Orders', val: '1,428' },
+      { label: 'Avg Query Latency', val: '38 ms' },
+      { label: 'SLA Uptime', val: '99.96%' }
+    ],
+    diagramNodes: [
+      { step: '01 / CLIENT', name: 'EJ2 Grid & UI', detail: 'Virtual scrolling & batch edits' },
+      { step: '02 / API LAYER', name: '.NET Core Web API', detail: 'JWT Auth + DTO Validation' },
+      { step: '03 / DATA ENGINE', name: 'PostgreSQL', detail: 'Indexed CTEs & Stored Procs' }
+    ]
+  },
+  {
+    id: 'whatsapp-automation',
+    title: 'Meta WhatsApp Cloud API Automation Engine',
+    category: 'Backend / APIs',
+    description:
+      'Built an automated customer messaging and webhook processing service integrating Meta WhatsApp Cloud API templates, dynamic parameter injection, delivery status tracking, and retry queues.',
+    metrics: ['📨 10k+ Webhook Events/Day', '⏱️ <120ms Webhook Ack', '🔄 Idempotent Retry Queue'],
+    tech: ['Node.js', '.NET', 'Meta WhatsApp API', 'Webhooks', 'PostgreSQL', 'JSON'],
+    url: 'https://api.messaging-engine.dev/webhooks',
+    mockupStats: [
+      { label: 'Templates Sent', val: '12,840' },
+      { label: 'Delivery Rate', val: '99.4%' },
+      { label: 'Webhook Latency', val: '84 ms' }
+    ],
+    diagramNodes: [
+      { step: '01 / TRIGGER', name: 'CRM Event Hook', detail: 'Order / Ticket state change' },
+      { step: '02 / BROKER', name: 'Template Dispatcher', detail: 'Rate limiting & payload sign' },
+      { step: '03 / EXTERNAL', name: 'Meta Cloud API', detail: 'Async status callbacks' }
+    ]
+  },
+  {
+    id: 'alynas-resort',
+    title: "Alyna's Resort Multi-Page Web Platform",
+    category: 'Frontend',
+    description:
+      'Designed and built a high-craft, responsive hospitality web platform with custom CSS architecture, interactive room booking previews, smooth page transitions, and zero layout shift.',
+    metrics: ['🚀 99 Lighthouse Performance', '📱 100% Responsive Fluid Grid', '✨ Custom CSS Design System'],
+    tech: ['React', 'Vite', 'Custom CSS', 'Responsive UI', 'Vercel'],
+    url: 'https://alynas-resort.vercel.app',
+    mockupStats: [
+      { label: 'First Contentful Paint', val: '0.6 s' },
+      { label: 'Layout Shift (CLS)', val: '0.00' },
+      { label: 'Mobile Score', val: '99 / 100' }
+    ],
+    diagramNodes: [
+      { step: '01 / EDGE CDN', name: 'Vercel Edge Network', detail: 'Static asset caching' },
+      { step: '02 / UI LAYER', name: 'React Component Tree', detail: 'Modular route views' },
+      { step: '03 / STYLING', name: 'Custom CSS Tokens', detail: 'Zero-bloat fluid variables' }
+    ]
+  }
+];
+
+const EXPERIENCE_DATA: ExperienceRecord[] = [
+  {
+    hash: 'a7f2e1c',
+    branch: 'HEAD -> main',
+    role: 'Full-Stack Software Engineer',
+    company: 'Enterprise Software Solutions • Bangladesh',
+    period: '2024 – Present',
+    bullets: [
+      'Architected backend services and relational schemas using C#, .NET Core, and PostgreSQL for core ERP and CRM workflows.',
+      'Built responsive enterprise grid modules with Syncfusion EJ2 and jQuery, streamlining bulk data entry and reporting.',
+      'Integrated Meta WhatsApp Cloud API webhooks and automated template notifications for real-time customer updates.',
+      'Developed and deployed custom-styled multi-page React web applications on Vercel with a focus on visual precision.'
+    ],
+    diffBefore: '- Legacy unindexed SQL reports taking 2.4s under concurrent load',
+    diffAfter: '+ Indexed PostgreSQL queries & server pagination cutting latency to 320ms'
+  },
+  {
+    hash: '4d9b3e1',
+    branch: 'tag: v2.0-release',
+    role: 'Software Developer (Backend & Web Systems)',
+    company: 'Technology & Systems Group • Bangladesh',
+    period: '2023 – 2024',
+    bullets: [
+      'Designed RESTful APIs and third-party webhook integrations connecting internal business tools with external cloud services.',
+      'Refactored frontend form validation and asynchronous state handling to eliminate duplicate submissions.',
+      'Collaborated on database migrations, schema normalization, and automated backup verification scripts.'
+    ],
+    diffBefore: '- Manual customer follow-ups and fragmented spreadsheet tracking',
+    diffAfter: '+ Automated API-driven notifications reducing manual ops overhead by 45%'
+  }
+];
+
+const PACKAGE_DEPS: PackageDependencies = {
+  backendAndApis: [
+    { name: 'csharp-dotnet-core', version: '^8.0.0', note: 'Enterprise REST APIs, background workers & business logic' },
+    { name: 'meta-whatsapp-cloud-api', version: '^19.0.0', note: 'Template messaging, webhook signature verification & delivery tracking' },
+    { name: 'nodejs-express', version: '^20.11.0', note: 'Lightweight microservices & webhook event relays' }
+  ],
+  frontendAndUi: [
+    { name: 'react', version: '^18.3.1', note: 'Component architecture, hooks & interactive state management' },
+    { name: 'custom-css-architecture', version: '^3.0.0', note: 'Tokenized CSS variables, fluid Grid/Flexbox & micro-interactions' },
+    { name: 'syncfusion-ej2-javascript', version: '^25.1.0', note: 'High-volume enterprise data grids, schedulers & Excel exports' }
+  ],
+  databaseAndInfra: [
+    { name: 'postgresql', version: '^16.2.0', note: 'Query tuning, complex joins, indexing & transactional integrity' },
+    { name: 'git-github-actions', version: '^2.44.0', note: 'Branch workflows, code reviews & automated CI/CD' },
+    { name: 'vercel-cloud', version: '^33.0.0', note: 'Edge deployments for modern React frontends' }
+  ]
+};
+
+// ============================================================================
+// MAIN APPLICATION COMPONENT
+// ============================================================================
+export default function App() {
+  const [openTabs, setOpenTabs] = useState<FileId[]>(['README.md', 'projects.tsx', 'experience.log']);
+  const [activeFile, setActiveFile] = useState<FileId | null>('README.md');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [folderExpanded, setFolderExpanded] = useState(true);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdQuery, setCmdQuery] = useState('');
+  const [toastMsg, setToastMsg] = useState('');
+
+  // Projects state
+  const [projectFilter, setProjectFilter] = useState<ProjectCategory | 'All'>('All');
+  const [projectViewModes, setProjectViewModes] = useState<Record<ProjectId, ProjectView>>({
+    'erp-crm': 'preview',
+    'whatsapp-automation': 'diagram',
+    'alynas-resort': 'preview'
+  });
+
+  // Experience state
+  const [showDiff, setShowDiff] = useState(true);
+
+  // Contact form state
+  const [contactForm, setContactForm] = useState<ContactForm>({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [contactSent, setContactSent] = useState(false);
+
+  // Terminal state
+  const [termInput, setTermInput] = useState('');
+  const [termHistory, setTermHistory] = useState<TerminalEntry[]>([
+    { type: 'system', text: 'Welcome to DevOS Terminal v2.6.0 — Type "help" to list available commands.' }
+  ]);
+  const termEndRef = useRef<HTMLDivElement>(null);
+
+  const emailAddress = 'developer@portfolio.dev';
+
+  // Trigger toast helper
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    setTimeout(() => {
+      setToastMsg((prev) => (prev === msg ? '' : prev));
+    }, 2800);
+  };
+
+  // Copy helper
+  const copyToClipboard = (text: string, label = 'Copied to clipboard') => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    showToast(`✓ ${label}: ${text}`);
+  };
+
+  // Open file in tab & focus
+  const openFile = (fileId: FileId) => {
+    if (!openTabs.includes(fileId)) {
+      setOpenTabs([...openTabs, fileId]);
+    }
+    setActiveFile(fileId);
+    if (window.innerWidth <= 720) {
+      setSidebarOpen(false);
+    }
+  };
+
+  // Close tab
+  const closeTab = (e: ReactMouseEvent<HTMLElement>, fileId: FileId) => {
+    e.stopPropagation();
+    const updated = openTabs.filter((id) => id !== fileId);
+    setOpenTabs(updated);
+    if (activeFile === fileId) {
+      setActiveFile(updated.length > 0 ? updated[updated.length - 1] : null);
+    }
+  };
+
+  // Keyboard shortcut Ctrl+K / Cmd+K
+  useEffect(() => {
+    const handleKeyDown = (e: globalThis.KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+        setCmdQuery('');
+      } else if (e.key === 'Escape') {
+        setCmdOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Scroll terminal to bottom
+  useEffect(() => {
+    if (termEndRef.current) {
+      termEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [termHistory, terminalOpen]);
+
+  // Handle Terminal Commands
+  const handleTerminalCommand = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const raw = termInput.trim();
+    if (!raw) return;
+
+    const cmd = raw.toLowerCase();
+    const nextHistory: TerminalEntry[] = [
+      ...termHistory,
+      { type: 'cmd', text: `visitor@portfolio:~/src$ ${raw}` }
+    ];
+
+    if (cmd === 'help') {
+      nextHistory.push({
+        type: 'out',
+        text: 'Available commands:  ls  |  cat README.md  |  projects  |  experience  |  whoami  |  contact  |  clear'
+      });
+    } else if (cmd === 'ls') {
+      nextHistory.push({
+        type: 'out',
+        text: 'README.md    projects.tsx    experience.log    package.json    contact.ts'
+      });
+    } else if (cmd === 'whoami') {
+      nextHistory.push({
+        type: 'out',
+        text: 'Full-Stack Software Engineer — Specializing in .NET Core, PostgreSQL, React, API Integrations & Custom UI Craft.'
+      });
+    } else if (cmd === 'cat readme.md' || cmd === 'open readme.md') {
+      openFile('README.md');
+      nextHistory.push({ type: 'out', text: 'Opened src/README.md in active editor.' });
+    } else if (cmd === 'projects' || cmd === 'open projects.tsx') {
+      openFile('projects.tsx');
+      nextHistory.push({ type: 'out', text: 'Opened src/projects.tsx in active editor.' });
+    } else if (cmd === 'experience' || cmd === 'git log') {
+      openFile('experience.log');
+      nextHistory.push({ type: 'out', text: 'Opened src/experience.log in active editor.' });
+    } else if (cmd === 'contact') {
+      openFile('contact.ts');
+      nextHistory.push({ type: 'out', text: 'Opened src/contact.ts in active editor.' });
+    } else if (cmd === 'clear') {
+      setTermHistory([]);
+      setTermInput('');
+      return;
+    } else {
+      nextHistory.push({
+        type: 'err',
+        text: `Command not found: "${raw}". Type "help" to see supported commands.`
+      });
+    }
+
+    setTermHistory(nextHistory);
+    setTermInput('');
+  };
+
+  // File icon renderer
+  const renderFileIcon = (file: FileRecord) => {
+    if (file.icon === 'md') return <FileText size={14} color={file.color} />;
+    if (file.icon === 'json') return <FileJson size={14} color={file.color} />;
+    if (file.icon === 'log') return <GitBranch size={14} color={file.color} />;
+    return <FileCode size={14} color={file.color} />;
+  };
+
+  // Command palette actions
+  const commandActions: CommandAction[] = [
+    { id: 'f1', label: 'Open src/README.md (Overview)', shortcut: 'File', action: () => openFile('README.md') },
+    { id: 'f2', label: 'Open src/projects.tsx (Case Studies)', shortcut: 'File', action: () => openFile('projects.tsx') },
+    { id: 'f3', label: 'Open src/experience.log (Git Career Log)', shortcut: 'File', action: () => openFile('experience.log') },
+    { id: 'f4', label: 'Open src/package.json (Tech Stack)', shortcut: 'File', action: () => openFile('package.json') },
+    { id: 'f5', label: 'Open src/contact.ts (Get in Touch)', shortcut: 'File', action: () => openFile('contact.ts') },
+    { id: 'a1', label: 'Copy Email Address to Clipboard', shortcut: 'Action', action: () => copyToClipboard(emailAddress, 'Email copied') },
+    { id: 'a2', label: 'Toggle Integrated Terminal Drawer', shortcut: 'View', action: () => setTerminalOpen((p) => !p) }
+  ];
+
+  const currentFileObj = FILES.find((f) => f.id === activeFile);
+
+  const filteredProjects =
+    projectFilter === 'All'
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.category === projectFilter);
+
+  const toggleProjectView = (projectId: ProjectId, mode: ProjectView) => {
+    setProjectViewModes((prev) => ({ ...prev, [projectId]: mode }));
+  };
+
+  const handleContactSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!contactForm.name || !contactForm.email || !contactForm.message) return;
+    setContactSent(true);
+    showToast('✓ Payload dispatched! Thank you for reaching out.');
+    setTimeout(() => {
+      setContactForm({ name: '', email: '', message: '' });
+      setContactSent(false);
+    }, 3500);
+  };
+
+  // Line numbers array
+  const lineNumbers = Array.from({ length: 42 }, (_, i) => i + 1);
+
+  return (
+    <>
+      <div className="ide-shell">
+        <TitleBar
+          onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+          onOpenCommands={() => {
+            setCmdOpen(true);
+            setCmdQuery('');
+          }}
+        />
+
+        {/* MAIN WORKSPACE */}
+        <div className="ide-workspace">
+          <ActivityBar
+            sidebarOpen={sidebarOpen}
+            activeFile={activeFile}
+            terminalOpen={terminalOpen}
+            onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+            onOpenCommands={() => {
+              setCmdOpen(true);
+              setCmdQuery('');
+            }}
+            onOpenExperience={() => openFile('experience.log')}
+            onToggleTerminal={() => setTerminalOpen((prev) => !prev)}
+          />
+
+          {sidebarOpen && (
+            <ExplorerSidebar
+              files={FILES}
+              activeFile={activeFile}
+              folderExpanded={folderExpanded}
+              emailAddress={emailAddress}
+              renderFileIcon={renderFileIcon}
+              onToggleFolder={() => setFolderExpanded((prev) => !prev)}
+              onOpenFile={openFile}
+              onCopyEmail={() => copyToClipboard(emailAddress, 'Email copied')}
+            />
+          )}
+
+          {/* MAIN EDITOR CANVAS */}
+          <main className="editor-main">
+            <EditorTabs
+              tabs={openTabs}
+              files={FILES}
+              activeFile={activeFile}
+              renderFileIcon={renderFileIcon}
+              onActivate={setActiveFile}
+              onClose={closeTab}
+            />
+
+            {/* BREADCRUMB PATH */}
+            {currentFileObj && (
+              <div className="editor-breadcrumbs">
+                <div className="breadcrumb-path">
+                  <span>{currentFileObj.path}</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <span style={{ color: 'var(--accent-emerald)' }}>● Saved</span>
+                </div>
+              </div>
+            )}
+
+            {/* SCROLLABLE EDITOR CONTENT */}
+            <div className="editor-scroll-area">
+              <div className="line-gutter" aria-hidden="true">
+                {lineNumbers.map((num) => (
+                  <div key={num}>{num}</div>
+                ))}
+              </div>
+              <EditorFileContent
+                activeFile={activeFile}
+                openFile={openFile}
+                copyToClipboard={copyToClipboard}
+                emailAddress={emailAddress}
+                setTerminalOpen={setTerminalOpen}
+                projectFilter={projectFilter}
+                setProjectFilter={setProjectFilter}
+                filteredProjects={filteredProjects}
+                projectViewModes={projectViewModes}
+                toggleProjectView={toggleProjectView}
+                showDiff={showDiff}
+                setShowDiff={setShowDiff}
+                experienceData={EXPERIENCE_DATA}
+                packageDeps={PACKAGE_DEPS}
+                contactForm={contactForm}
+                setContactForm={setContactForm}
+                contactSent={contactSent}
+                handleContactSubmit={handleContactSubmit}
+              />
+            </div>
+
+            {terminalOpen && (
+              <TerminalDrawer
+                history={termHistory}
+                input={termInput}
+                endRef={termEndRef}
+                onInputChange={setTermInput}
+                onSubmit={handleTerminalCommand}
+                onClose={() => setTerminalOpen(false)}
+              />
+            )}
+          </main>
+        </div>
+
+        <StatusBar
+          terminalOpen={terminalOpen}
+          onOpenExperience={() => openFile('experience.log')}
+          onToggleTerminal={() => setTerminalOpen((prev) => !prev)}
+        />
+      </div>
+
+      {/* COMMAND PALETTE MODAL (Ctrl+K / Cmd+K) */}
+      {cmdOpen && (
+        <CommandPalette
+          commands={commandActions}
+          query={cmdQuery}
+          onQueryChange={setCmdQuery}
+          onClose={() => setCmdOpen(false)}
+          onRunCommand={(command) => {
+            command.action();
+            setCmdOpen(false);
+          }}
+        />
+      )}
+
+      {/* TOAST NOTIFICATION */}
+      {toastMsg && <ToastBanner message={toastMsg} />}
+    </>
+  );
+}
