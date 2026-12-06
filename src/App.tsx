@@ -17,8 +17,7 @@ import {
   ExplorerSidebar,
   StatusBar,
   TerminalDrawer,
-  ToastBanner,
-  TitleBar
+  ToastBanner
 } from './components/IDEChrome';
 import { EditorFileContent } from './components/EditorFileContent';
 import type { CommandAction, ExplorerFile, TerminalEntry } from './components/IDEChrome';
@@ -397,14 +396,6 @@ export default function App() {
   return (
     <>
       <div className="ide-shell">
-        <TitleBar
-          onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
-          onOpenCommands={() => {
-            setCmdOpen(true);
-            setCmdQuery('');
-          }}
-        />
-
         {/* MAIN WORKSPACE */}
         <div className="ide-workspace">
           <ActivityBar

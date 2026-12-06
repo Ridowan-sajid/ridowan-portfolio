@@ -124,7 +124,7 @@ export function EditorFileContent({
   }, [selectedProjectImage]);
 
   return (
-    <div className="editor-content-pane">
+    <div className={`editor-content-pane ${activeFile === 'experience.log' ? 'experience-view' : ''}`}>
                 {/* EMPTY STATE IF ALL TABS CLOSED */}
                 {!activeFile && (
                   <div style={{ padding: '48px 0', textAlign: 'center', color: 'var(--text-muted)' }}>

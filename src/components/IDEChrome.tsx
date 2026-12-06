@@ -8,7 +8,6 @@ import {
   Folder,
   FolderOpen,
   GitBranch,
-  Menu,
   Search,
   Terminal as TerminalIcon,
   X,
@@ -33,42 +32,6 @@ export interface CommandAction {
   label: string;
   shortcut: string;
   action: () => void;
-}
-
-interface TitleBarProps {
-  onToggleSidebar: () => void;
-  onOpenCommands: () => void;
-}
-
-export function TitleBar({ onToggleSidebar, onOpenCommands }: TitleBarProps) {
-  return (
-    <header className="ide-titlebar">
-      <div className="titlebar-left">
-        <button className="mobile-menu-btn" onClick={onToggleSidebar} aria-label="Toggle Explorer">
-          <Menu size={16} />
-        </button>
-        <div className="window-dots">
-          <span className="dot dot-red" />
-          <span className="dot dot-yellow" />
-          <span className="dot dot-green" />
-        </div>
-      </div>
-
-      <button className="titlebar-search-trigger" onClick={onOpenCommands}>
-        <span className="titlebar-search-left">
-          <Search size={13} color="#38bdf8" />
-          <span>portfolio-workspace — Search files or commands...</span>
-        </span>
-        <span className="kbd-badge">Ctrl K</span>
-      </button>
-
-      <div className="titlebar-right">
-        <span>UTF-8</span>
-        <span>•</span>
-        <span>v2026.12</span>
-      </div>
-    </header>
-  );
 }
 
 interface ActivityBarProps {
@@ -349,12 +312,12 @@ export function StatusBar({
         </span>
       </div>
 
-      <div className="status-group">
+      {/* <div className="status-group">
         <span className="status-item">React + Custom CSS</span>
         <span className="status-item" style={{ color: '#34d399' }}>
           ● UTC+6 • Available
         </span>
-      </div>
+      </div> */}
     </footer>
   );
 }
