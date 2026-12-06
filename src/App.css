@@ -1066,6 +1066,30 @@
     border-color: var(--accent-cyan);
   }
 
+  .form-textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .btn-primary:disabled {
+    cursor: wait;
+    opacity: 0.65;
+    transform: none;
+  }
+
+  .contact-form-status {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .contact-form-status.success {
+    color: var(--accent-emerald);
+  }
+
+  .contact-form-status.error {
+    color: var(--accent-red);
+  }
+
   /* Interactive Terminal Drawer */
   .terminal-drawer {
     height: 215px;

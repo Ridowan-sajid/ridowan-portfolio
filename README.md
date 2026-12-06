@@ -4,14 +4,19 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Contact form email
 
-The contact form sends submissions through the Vercel serverless function in `api/contact.ts`.
-Set `RESEND_API_KEY` in the Vercel project environment variables before deploying. For local
-development, put the key in `.env.local` and run `npx vercel dev` so the `/api/contact` function
-is available. Vite's `npm run dev` serves only the frontend and does not run this API route. Never
-expose the key with a `VITE_` prefix or commit it.
+The contact form sends directly through EmailJS from the browser. Add these values to `.env.local`
+for local development and to the deployment platform's environment variables before deploying:
 
-The function currently uses Resend's `onboarding@resend.dev` sender. For production delivery,
-verify a sending domain with Resend and update the function's `from` address to that domain.
+```env
+VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
+```
+
+Configure the EmailJS template to use the form fields `user_name`, `user_email`, `subject`, and
+`message`, and set the recipient email address in that template. The EmailJS public key is intended
+for browser use; never put an EmailJS private key in frontend code or a `VITE_` variable. Restrict
+the EmailJS service to your site's allowed origins in the EmailJS dashboard.
 
 Currently, two official plugins are available:
 

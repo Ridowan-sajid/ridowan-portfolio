@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Dispatch, SetStateAction } from 'react';
+import type { Dispatch, FormEvent, SetStateAction } from 'react';
+import emailjs from '@emailjs/browser';
 import {
   Command,
   Copy,
@@ -101,7 +102,46 @@ export function EditorFileContent({
     src: string;
     alt: string;
   } | null>(null);
+  const [contactSending, setContactSending] = useState(false);
+  const [contactStatus, setContactStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
   const lightboxCloseButtonRef = useRef<HTMLButtonElement>(null);
+
+  const sendContactMessage = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setContactSending(true);
+    setContactStatus(null);
+
+    const form = event.currentTarget;
+
+    try {
+      const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } =
+        import.meta.env;
+      if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+        throw new Error('EmailJS is not configured. Add its service ID, template ID, and public key to .env.local.');
+      }
+
+      await emailjs.sendForm(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
+        form,
+        { publicKey: VITE_EMAILJS_PUBLIC_KEY }
+      );
+
+      form.reset();
+      setContactStatus({ type: 'success', message: 'Message sent successfully!' });
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      setContactStatus({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'Failed to send message.'
+      });
+    } finally {
+      setContactSending(false);
+    }
+  };
 
   useEffect(() => {
     if (!selectedProjectImage) return;
@@ -621,6 +661,86 @@ export function EditorFileContent({
                         </div>
                       </div>
 
+                      <div className="contact-card">
+                        <h3 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px' }}>
+                          Send a Message
+                        </h3>
+                        <p
+                          style={{
+                            fontSize: '13px',
+                            color: 'var(--text-secondary)',
+                            lineHeight: 1.5,
+                            marginBottom: '16px'
+                          }}
+                        >
+                          Have a project in mind? Send me a message directly.
+                        </p>
+
+                        <form onSubmit={sendContactMessage}>
+                          <div className="form-group">
+                            <label className="form-label" htmlFor="contact-name">Name</label>
+                            <input
+                              className="form-input"
+                              id="contact-name"
+                              name="user_name"
+                              autoComplete="name"
+                              placeholder="Your name"
+                              maxLength={120}
+                              required
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label className="form-label" htmlFor="contact-email">Email</label>
+                            <input
+                              className="form-input"
+                              id="contact-email"
+                              name="user_email"
+                              type="email"
+                              autoComplete="email"
+                              placeholder="you@example.com"
+                              maxLength={254}
+                              required
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label className="form-label" htmlFor="contact-subject">Subject</label>
+                            <input
+                              className="form-input"
+                              id="contact-subject"
+                              name="subject"
+                              placeholder="What is this about?"
+                              maxLength={200}
+                              required
+                            />
+                          </div>
+
+                          <div className="form-group">
+                            <label className="form-label" htmlFor="contact-message">Message</label>
+                            <textarea
+                              className="form-textarea"
+                              id="contact-message"
+                              name="message"
+                              placeholder="Write your message..."
+                              maxLength={5000}
+                              required
+                            />
+                          </div>
+
+                          <button className="btn-primary" type="submit" disabled={contactSending}>
+                            {contactSending ? 'Sending...' : 'Send Message'}
+                          </button>
+                          {contactStatus && (
+                            <p
+                              className={`contact-form-status ${contactStatus.type}`}
+                              role={contactStatus.type === 'error' ? 'alert' : 'status'}
+                            >
+                              {contactStatus.message}
+                            </p>
+                          )}
+                        </form>
+                      </div>
                     </div>
                   </div>
                 )}
