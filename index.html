@@ -541,11 +541,7 @@
           id="contact-form"
           name="contact"
           method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
         >
-          <input type="hidden" name="form-name" value="contact" />
-          <input type="hidden" name="subject" value="New portfolio inquiry (%{formName})" />
           <p class="visually-hidden">
             <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" /></label>
           </p>
@@ -592,6 +588,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5.0.3/dist/email.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

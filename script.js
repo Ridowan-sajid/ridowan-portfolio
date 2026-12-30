@@ -66,14 +66,23 @@ if (copyButton) {
   });
 }
 
-// Netlify Forms inline AJAX submission
+// EmailJS contact form submission
 const contactForm = document.querySelector("#contact-form");
 const contactSubmit = document.querySelector("#contact-submit");
 const formStatus = document.querySelector("#form-status");
 
+// EmailJS public (browser-safe) configuration
+const EMAILJS_SERVICE_ID = "service_ayvi4ir";
+const EMAILJS_TEMPLATE_ID = "template_59c0qtf";
+const EMAILJS_PUBLIC_KEY = "LUBAQP2YwkrmTGM4O";
+
 if (contactForm && contactSubmit && formStatus) {
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    // Honeypot: silently ignore bots without sending anything.
+    const honeypot = contactForm.querySelector('[name="bot-field"]');
+    if (honeypot && honeypot.value) return;
 
     formStatus.hidden = true;
     formStatus.className = "form-status";
@@ -81,21 +90,37 @@ if (contactForm && contactSubmit && formStatus) {
     contactSubmit.textContent = "Sending...";
 
     try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(contactForm)).toString(),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      if (!window.emailjs) {
+        throw new Error("EmailJS SDK failed to load");
       }
+
+      const data = new FormData(contactForm);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const inquiry = String(data.get("inquiry") || "General Inquiry").trim();
+      const message = String(data.get("message") || "").trim();
+
+      // Template variables expected by the EmailJS template:
+      // user_name, user_email, subject, message
+      await window.emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          user_name: name,
+          user_email: email,
+          subject: `Portfolio inquiry: ${inquiry}`,
+          message,
+          inquiry,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
 
       contactForm.reset();
       formStatus.textContent = "Thanks! Your message has been sent. I'll get back to you soon.";
       formStatus.classList.add("success");
       formStatus.hidden = false;
-    } catch {
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
       formStatus.textContent =
         "Could not send right now. Please email sajidridowan7@gmail.com directly.";
       formStatus.classList.add("error");
