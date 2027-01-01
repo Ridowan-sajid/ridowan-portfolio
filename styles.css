@@ -274,7 +274,7 @@ textarea:focus-visible {
 /* Highlights */
 .highlights {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -874,7 +874,9 @@ textarea:focus-visible {
     border-right: none;
   }
 
-  .highlight-item:nth-last-child(-n + 2) {
+  .highlight-item:nth-child(3) {
+    grid-column: 1 / -1;
+    border-right: none;
     border-bottom: none;
   }
 
